@@ -1,0 +1,181 @@
+// System
+$sys-white: #FFFFFF;
+$sys-gray-40: #BFBFBF;
+$sys-gray-60: #808080;
+$sys-gray-80: #404040;
+$sys-black: #000000;
+
+// Primary
+$primary-main: #2ECC71;
+$primary-dark: #3A7D44; // Для обраних варіантів
+
+// Background
+$bg-main: #F7F5F0;      // Головний фон сторінки
+$bg-second: #F9FBFA;    // Фон для карток їжі
+$bg-stroke: #C8C6C2;    // Колір обводки та фону неактивних смужок
+$bg-selected: #E8F0E9;  // Фон при наведенні/натисканні
+
+// Text
+$text-main: #7A7060;    // Додатковий текст (калорії, назви макросів)
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: $bg-main;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.dashboard {
+  box-sizing: border-box;
+  * {
+    box-sizing: border-box;
+  }
+
+  max-width: 402px; 
+  min-height: 874px;
+  margin: 0 auto;
+  
+  background-color: $bg-main;
+  padding: 16px;
+  font-family: sans-serif;
+  color: $sys-gray-80;
+
+  .logo {
+    display: block;
+    margin: 8px 0 8px 0;
+    width: 86px;
+    height: 103px;
+  }
+
+  // Головна біла картка (Графік + Макроси)
+  .main-card {
+    width: 100%;
+    background-color: $sys-white;
+    border-radius: 24px;
+    padding: 24px;
+    border: 1px solid $bg-stroke;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+  }
+
+  // --- Контейнер кругового графіка ---
+  .chart-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin-bottom: 32px; // Відступ між графіком і смужками макросів
+
+    svg {
+      // Повертаємо SVG, щоб заповнення йшло з верхньої точки (на 12 годин)
+      transform: rotate(-90deg);
+    }
+
+    .chart-text {
+      position: absolute;
+      font-size: 24px;
+      font-weight: 700;
+      color: $sys-gray-80;
+    }
+  }
+
+  // --- Списки макросів (Білки, Жири, Вуглеводи) ---
+  .macro-list {
+    .macro-item {
+      margin-bottom: 12px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      .macro-header {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        font-weight: 600;
+        color: $text-main;
+        margin-bottom: 6px;
+      }
+
+      .macro-track {
+        width: 100%;
+        background-color: $bg-stroke;
+        border-radius: 8px;
+        height: 6px; // Товщина смужки прогресу
+
+        .macro-fill {
+          height: 100%;
+          border-radius: 8px;
+          background-color: $primary-main;
+          transition: width 0.5s ease-out;
+        }
+      }
+    }
+  }
+
+  // --- Картки прийомів їжі (MealCard) ---
+  .meal-list {
+    .meal-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      margin-bottom: 12px;
+      
+      background-color: $bg-second; 
+      border: 1px solid $bg-stroke; 
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      outline: none;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      &:hover, &:active {
+        background-color: $bg-selected; 
+        border-color: $primary-dark;
+      }
+
+      .meal-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        .meal-icon {
+          font-size: 24px; // Розмір емодзі/іконки
+        }
+
+        .meal-title {
+          font-size: 16px;
+          font-weight: 500;
+          color: $sys-gray-80;
+        }
+      }
+
+      .meal-stats {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        
+        color: $text-main;
+        font-size: 14px;
+        font-weight: 500;
+
+        // Стилі для PNG картинки-стрілочки
+        .arrow-icon {
+          width: 14px; 
+          height: 14px;
+          object-fit: contain; // Запобігає деформації картинки
+          opacity: 0.6;        // Робить її трохи м'якшою, як у референсі
+        }
+      }
+    }
+  }
+}
