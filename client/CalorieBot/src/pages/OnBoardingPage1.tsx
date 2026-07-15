@@ -65,7 +65,7 @@ function OnBoardingPage1() {
                     />
                 </div>
 
-                <button className="next-button" onClick={() => navigate('/dashboard')}>
+                <button className="next-button" onClick={() => navigate('/OnBoardingPage2')}>
                     Далі ➔
                 </button>
             </main>

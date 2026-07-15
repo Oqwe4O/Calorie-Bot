@@ -5,6 +5,7 @@ interface OnBoardingState {
     age: number;
     weight: number;
     height: number;
+    activityLevel: null | 'sedentary' | 'light' | 'moderate' | 'high';
     setField: <K extends keyof OnBoardingState>(field: K, value: OnBoardingState[K]) => void;
 }
 
@@ -13,5 +14,6 @@ export const useOnBoardingStore = create<OnBoardingState>((set) => ({
     age: 20,
     weight: 78,
     height: 180,
+    activityLevel: null,
     setField: (field, value) => set((state) => ({ ...state, [field]: value })),
 }));

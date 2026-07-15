@@ -1,6 +1,6 @@
 import TelegramApi from 'node-telegram-bot-api';
 import dotenv from 'dotenv';
-import { askGemini, askGeminiWithImage } from './src/AIConfig';
+import { askGemini, askGeminiWithImage } from './AI/AIConfig';
 
 dotenv.config();
 

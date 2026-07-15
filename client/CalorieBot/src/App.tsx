@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import Dashboard from './pages/Dashboard';
 import OnBoarding from './pages/OnBoarding';
 import OnBoardingPage1 from './pages/OnBoardingPage1';
+import OnBoardingPage2 from './pages/OnBoardingPage2';
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment, @typescript-eslint/no-explicit-any
 const WebApp = (window as any).Telegram?.WebApp;
@@ -25,6 +26,7 @@ function App() {
         <Route path='/dashboard' element={<Dashboard />} />
         <Route path='/' element={<OnBoarding />} />
         <Route path='/OnBoardingPage1' element={<OnBoardingPage1 />} />
+        <Route path='/OnBoardingPage2' element={<OnBoardingPage2 />} />
       </Routes>
     </BrowserRouter>
   );
