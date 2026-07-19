@@ -51,11 +51,11 @@ bot.on('photo', async (msg) => {
         const buffer = Buffer.from(arrayBuffer);
         const aiResponse = await askGeminiWithImage(prompt, buffer, 'image/jpeg');
 
-        bot.sendMessage(chatId, aiResponse, { parse_mode: 'HTML' });
-        bot.deleteMessage(chatId, loadingMessage.message_id);
+        await bot.sendMessage(chatId, aiResponse, { parse_mode: 'HTML' });
+        await bot.deleteMessage(chatId, loadingMessage.message_id);
 
     } catch (error) {
         console.error('Error processing photo:', error);
-        bot.sendMessage(chatId, 'Помилка при обробці фото. Спробуйте пізніше.');
+        await bot.sendMessage(chatId, 'Помилка при обробці фото. Спробуйте пізніше.');
     }
 });

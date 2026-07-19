@@ -23,6 +23,6 @@ export class createUserDto {
     height!: number;
 
     @IsString()
-    @IsEnum(['sedentary', 'light', 'moderate', 'active', 'veryActive'])
+    @IsEnum(['sedentary', 'light', 'moderate', 'high'])
     activityLevel!: string;
 }

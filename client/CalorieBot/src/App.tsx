@@ -3,9 +3,9 @@ import './styles/Dashboard.scss';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { useEffect } from 'react';
 import Dashboard from './pages/Dashboard';
-import OnBoarding from './pages/OnBoarding';
-import OnBoardingPage1 from './pages/OnBoardingPage1';
-import OnBoardingPage2 from './pages/OnBoardingPage2';
+import OnBoarding from './pages/on-boarding/OnBoarding.tsx';
+import OnBoardingPage1 from './pages/on-boarding/OnBoardingPage1.tsx';
+import OnBoardingPage2 from './pages/on-boarding/OnBoardingPage2.tsx';
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment, @typescript-eslint/no-explicit-any
 const WebApp = (window as any).Telegram?.WebApp;

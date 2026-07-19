@@ -1,8 +1,8 @@
-import InputContainer from "../components/InputContainer"
-import SexContainer from "../components/SexContainer"
-import { useOnBoardingStore } from "../store/useOnboardingStore"
+import InputContainer from "../../components/InputContainer.tsx"
+import SexContainer from "../../components/SexContainer.tsx"
+import { useOnBoardingStore } from "../../store/useOnBoardingStore.ts"
 import { useNavigate } from "react-router-dom"
-import '../styles/OnBoardingPage1.scss'
+import '../../styles/OnBoardingPage1.scss'
 
 function OnBoardingPage1() {
 

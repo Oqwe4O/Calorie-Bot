@@ -1,7 +1,7 @@
-import { useOnBoardingStore } from "../store/useOnboardingStore"
+import { useOnBoardingStore } from "../../store/useOnBoardingStore.ts"
 import { useNavigate } from "react-router-dom"
-import SelectionContainer from "../components/SelectionContainer"
-import '../styles/OnBoardingPage1.scss'
+import SelectionContainer from "../../components/SelectionContainer.tsx"
+import '../../styles/OnBoardingPage1.scss'
 
 
 function OnBoardingPage2() {

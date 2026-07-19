@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Logo1 from '../assets/Logo1.png';
-import Logo2 from '../assets/Logo4.png';
-import Logo3 from '../assets/Logo3.png';
-import checkIcon from '../assets/checkIcon.png';
-import '../styles/Onboarding.scss';
+import Logo1 from '../../assets/Logo1.png';
+import Logo2 from '../../assets/Logo4.png';
+import Logo3 from '../../assets/Logo3.png';
+import checkIcon from '../../assets/checkIcon.png';
+import '../../styles/Onboarding.scss';
 
 
 function OnBoarding() {
