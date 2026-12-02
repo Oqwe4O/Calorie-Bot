@@ -1,0 +1,111 @@
+@use '../global/variables' as *;
+
+.calendar {
+  width: 100%;
+  margin-bottom: 16px;
+  padding: 16px;
+  background-color: $surface;
+  border: 1px solid $bg-stroke;
+  border-radius: 24px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: capitalize;
+
+  button {
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: none;
+    font-size: 24px;
+    color: $text-main;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.weekDay {
+  padding-bottom: 4px;
+  text-align: center;
+  font-size: 12px;
+  color: $text-main-alpha;
+}
+
+.day {
+  aspect-ratio: 1;
+  min-height: 40px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  color: $sys-gray-80;
+  cursor: pointer;
+
+  &.filled {
+    background-color: $bg-selected;
+    color: $primary-dark;
+  }
+
+  &.over {
+    background-color: $color-gain-bg;
+    color: $bar-red-fill;
+  }
+
+  &.today {
+    font-weight: 700;
+  }
+
+  &.selected {
+    border-color: $primary-dark;
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+}
+
+.legend {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: $text-main-alpha;
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  i {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+
+    &.filled {
+      background-color: $primary-dark;
+    }
+
+    &.over {
+      background-color: $bar-red-fill;
+    }
+  }
+}

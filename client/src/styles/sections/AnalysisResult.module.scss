@@ -1,0 +1,183 @@
+@use '../global/variables' as *;
+
+.result {
+  display: flex;
+  flex-direction: column;
+}
+
+.photo {
+  position: relative;
+  height: 160px;
+  border-radius: 20px;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.confidence {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background-color: rgba(0, 0, 0, 0.55);
+  font-size: 12px;
+  font-weight: 600;
+  color: $sys-white;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: $bar-green-fill;
+}
+
+.fieldLabel {
+  margin: 16px 0 8px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: $text-main;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 16px;
+  background-color: $surface;
+  border: 1px solid $box-border;
+  border-radius: 14px;
+
+  input, select {
+    flex: 1;
+    min-width: 0;
+    height: 46px;
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    color: $sys-gray-80;
+    outline: none;
+    appearance: none;
+  }
+
+  &:focus-within {
+    border-color: $primary-dark;
+  }
+}
+
+.fieldUnit {
+  font-size: 15px;
+  color: $text-main;
+}
+
+.fieldIcon {
+  color: $text-main;
+}
+
+.macrosBox {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 16px 8px;
+  background-color: $surface;
+  border: 1px solid $box-border;
+  border-radius: 16px;
+}
+
+.editableNumber {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.editableLabel {
+  font-size: 11px;
+  color: $text-main;
+}
+
+.editableValue {
+  min-height: 44px;
+  padding: 0 4px;
+  border: none;
+  background: none;
+  font-family: 'DM Serif Display', serif;
+  font-size: 24px;
+  cursor: pointer;
+
+  span {
+    margin-left: 2px;
+    font-family: 'Inclusive Sans', sans-serif;
+    font-size: 11px;
+    color: $text-main;
+  }
+}
+
+.editableInput {
+  width: 64px;
+  height: 44px;
+  border: 1px solid $primary-dark;
+  border-radius: 10px;
+  text-align: center;
+  font-family: inherit;
+  font-size: 18px;
+  outline: none;
+}
+
+.ingredients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  min-height: 32px;
+  padding: 4px 12px;
+  border: none;
+  border-radius: 16px;
+  background-color: $bg-selected;
+  font-family: inherit;
+  font-size: 13px;
+  color: $primary-dark;
+  cursor: pointer;
+}
+
+.footer {
+  position: sticky;
+  bottom: 0;
+  margin-top: 20px;
+  padding-top: 12px;
+  background-color: $bg-main;
+}
+
+.saveBtn {
+  width: 100%;
+  min-height: 54px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(to right, $grad-green-start, $grad-green-end);
+  color: $sys-white;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:disabled {
+    background: $color-btn-disabled-bg;
+    color: $color-btn-disabled-text;
+    cursor: not-allowed;
+  }
+}

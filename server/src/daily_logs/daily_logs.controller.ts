@@ -1,19 +1,28 @@
-import { Controller, Post, Get, Body, Param, Query, ParseUUIDPipe } from '@nestjs/common';
+import { Controller, Post, Get, Body, Query, UseGuards } from '@nestjs/common';
 import { DailyLogsService } from './daily_logs.service';
 import { CreateDailyLogDto } from './dto/create-daily_log.dto';
 import { GetDailyLogQueryDto } from './dto/get-daily_log.dto';
+import { GetMonthQueryDto } from './dto/get-month.dto';
+import { TelegramAuthGuard } from '../auth/telegram-auth.guard';
+import { TelegramId } from '../auth/telegram-id.decorator';
 
 @Controller('daily-logs')
+@UseGuards(TelegramAuthGuard)
 export class DailyLogsController {
   constructor(private readonly dailyLogsService: DailyLogsService) {}
 
-  @Get(':userId')
-  getDailyLog(@Param('userId', ParseUUIDPipe) user_id: string, @Query() dto: GetDailyLogQueryDto) {
-    return this.dailyLogsService.findByDate(user_id, dto);
+  @Get()
+  getDailyLog(@TelegramId() telegramId: string, @Query() dto: GetDailyLogQueryDto) {
+    return this.dailyLogsService.findByDate(telegramId, dto);
+  }
+
+  @Get('month')
+  getMonth(@TelegramId() telegramId: string, @Query() dto: GetMonthQueryDto) {
+    return this.dailyLogsService.findByMonth(telegramId, dto);
   }
 
   @Post()
-  createDailyLog(@Body() dto: CreateDailyLogDto) {
-    return this.dailyLogsService.create(dto);
+  createDailyLog(@TelegramId() telegramId: string, @Body() dto: CreateDailyLogDto) {
+    return this.dailyLogsService.create(telegramId, dto);
   }
 }

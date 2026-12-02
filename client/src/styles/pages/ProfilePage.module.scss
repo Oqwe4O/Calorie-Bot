@@ -1,0 +1,67 @@
+@use '../global/variables' as *;
+
+.profileContainer {
+  box-sizing: border-box;
+  max-width: 402px;
+  min-height: 100%;
+  margin: 0 auto;
+  position: relative;
+  background-color: $bg-main;
+  padding: 16px 16px calc(110px + env(safe-area-inset-bottom)) 16px;
+  font-family: 'Inclusive Sans', sans-serif;
+}
+
+.profileHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 24px;
+
+  .logo {
+    width: 86px;
+    height: 103px;
+    margin-bottom: -12px;
+    margin-left: -20px;
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 600;
+    color: $sys-gray-80;
+    margin: 0 0 8px 5px;
+  }
+
+  p {
+    font-size: 15px;
+    font-weight: 400;
+    color: $text-main-alpha;
+    margin: 0 0 0 7px;
+  }
+}
+
+.profileMain {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+}
+
+.sectionTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: $text-main;
+  margin: 0 0 12px 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.paramsCard {
+  background-color: $surface;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}

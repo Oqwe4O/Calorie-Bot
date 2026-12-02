@@ -1,0 +1,67 @@
+@use '../global/variables' as *;
+
+.paramRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:active {
+    background-color: rgba(0, 0, 0, 0.02);
+  }
+}
+
+.leftGroup {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.iconWrapper {
+  width: 40px;
+  height: 40px;
+  border-radius: 16px;
+  background-color: $btn-circle;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .icon {
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+}
+
+.paramLabel {
+  font-size: 16px;
+  font-weight: 600;
+  color: $sys-gray-80;
+}
+
+.rightGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.paramValue {
+  font-size: 15px;
+  font-weight: 500;
+  color: $text-main-alpha;
+}
+
+.unit {
+  font-size: 15px;
+  color: $text-main-alpha;
+}
+
+.chevron {
+  color: $sys-gray-40;
+}

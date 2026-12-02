@@ -1,0 +1,70 @@
+@use '../global/variables' as *;
+
+.macroItem {
+  margin-bottom: 12px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.macroHeader {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 500;
+  color: $text-main-alpha;
+  margin-bottom: 6px;
+}
+
+.macroTrack {
+  width: 100%;
+  border-radius: 8px;
+  height: 6px;
+  background-color: $bar-green-bg;
+
+  &.colorGreen {
+    background-color: $bar-green-bg;
+    .macroFill { background-color: $bar-green-fill; }
+  }
+
+  &.colorOrange {
+    background-color: $bar-orange-bg;
+    .macroFill { background-color: $bar-orange-fill; }
+  }
+
+  &.colorRed {
+    background-color: $bar-red-bg;
+    .macroFill { background-color: $bar-red-fill; }
+  }
+}
+
+.macroFill {
+  height: 100%;
+  border-radius: 8px;
+  background-color: $bar-green-fill;
+  transition: background-color 0.3s ease, width 0.5s ease-out;
+}
+
+.over {
+  .macroValue {
+    color: $bar-red-fill;
+    font-weight: 600;
+  }
+
+  .macroTrack .macroFill {
+    background-color: $bar-red-fill;
+  }
+}
+
+.highlight {
+  .macroHeader {
+    font-size: 14px;
+    font-weight: 600;
+    color: $text-strong;
+  }
+
+  .macroTrack {
+    height: 10px;
+  }
+}

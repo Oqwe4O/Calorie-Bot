@@ -1,0 +1,75 @@
+@use '../global/variables' as *;
+
+.skeleton {
+  padding: 16px;
+  max-width: 402px;
+  margin: 0 auto;
+}
+
+.block {
+  background-color: $circle-bg-color;
+  border-radius: 16px;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.toggle {
+  width: 160px;
+  height: 40px;
+  border-radius: 20px;
+}
+
+.card {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: 20px;
+  margin-bottom: 16px;
+  border-radius: 24px;
+  background-color: $surface;
+}
+
+.ring {
+  flex-shrink: 0;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+}
+
+.bars {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.bar {
+  height: 10px;
+  border-radius: 8px;
+}
+
+.meal {
+  height: 64px;
+  margin-bottom: 12px;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block { animation: none; }
+}

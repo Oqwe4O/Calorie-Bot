@@ -1,0 +1,41 @@
+:root {
+    color-scheme: light;
+
+    --app-bg: #F7F5F0;
+    --app-bg-second: #F9FBFA;
+    --app-surface: #FFFFFF;
+    --app-surface-muted: #F0EDE6;
+    --app-surface-pressed: #E6E2D8;
+    --app-text: #7A7060;
+    --app-text-strong: #4E493F;
+    --app-hint: #7A706094;
+    --app-border: #ECEBE9;
+    --app-stroke: #C8C6C2;
+    --app-track: #E6E5E3;
+    --app-selected: #E8F0E9;
+
+    --app-lose-bg: #E8F0E9;
+    --app-maintain-bg: #FFF8E6;
+    --app-gain-bg: #F0E8E8;
+}
+
+:root[data-theme='dark'] {
+    color-scheme: dark;
+
+    --app-bg: var(--tg-theme-secondary-bg-color, #121214);
+    --app-bg-second: var(--tg-theme-secondary-bg-color, #121214);
+    --app-surface: var(--tg-theme-section-bg-color, var(--tg-theme-bg-color, #1E1F22));
+    --app-surface-muted: rgba(255, 255, 255, 0.07);
+    --app-surface-pressed: rgba(255, 255, 255, 0.14);
+    --app-text: var(--tg-theme-text-color, #ECEAE6);
+    --app-text-strong: var(--tg-theme-text-color, #FFFFFF);
+    --app-hint: var(--tg-theme-hint-color, #8E8E93);
+    --app-border: rgba(255, 255, 255, 0.08);
+    --app-stroke: rgba(255, 255, 255, 0.18);
+    --app-track: rgba(255, 255, 255, 0.12);
+    --app-selected: rgba(78, 175, 119, 0.18);
+
+    --app-lose-bg: rgba(78, 175, 119, 0.16);
+    --app-maintain-bg: rgba(233, 169, 68, 0.16);
+    --app-gain-bg: rgba(230, 107, 107, 0.16);
+}

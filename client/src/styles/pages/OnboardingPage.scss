@@ -1,0 +1,306 @@
+@use '../global/variables' as *;
+
+.onboarding-container {
+  width: 100%;
+  max-width: 402px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: $bg-main;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+
+  font-family: 'Inclusive Sans', sans-serif;
+  color: $sys-gray-80;
+
+  * {
+    box-sizing: border-box;
+  }
+
+  header {
+    margin-bottom: 32px;
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 24px;
+      margin-bottom: 24px;
+
+      .steps-indicator {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+
+        .step {
+          width: 14px;
+          height: 4px;
+          background-color: $box-border;
+          border-radius: 4px;
+
+          &.active {
+            background-color: $primary-dark;
+          }
+        }
+      }
+
+      .back-btn {
+        background: none;
+        border: none;
+        font-size: 15px;
+        color: $text-main;
+        cursor: pointer;
+        font-weight: 500;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0 8px;
+        margin-right: -8px;
+        justify-content: center;
+        font-family: inherit;
+        display: flex;
+        align-items: center;
+      }
+    }
+
+    .header-titles {
+      h1 {
+        font-size: 28px;
+        font-weight: 600;
+        margin: 0 0 8px 0;
+        color: $sys-gray-80;
+      }
+
+      p {
+        font-size: 15px;
+        color: $text-main;
+        margin: 0;
+        line-height: 1.4;
+      }
+    }
+  }
+
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+
+    .section-title {
+      font-size: 14px;
+      color: $text-main;
+      font-weight: 500;
+      margin: 0 0 12px 0;
+    }
+
+    .onboarding-sex-input {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+
+      .sex-card {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background-color: $surface;
+        border: 2px solid transparent;
+        border-radius: 16px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+
+        .emoji {
+          font-size: 32px;
+          margin-bottom: 8px;
+        }
+
+        .text {
+          font-size: 15px;
+          font-weight: 500;
+          color: $sys-gray-80;
+        }
+
+        &.active {
+          border-color: $primary-dark;
+          background-color: $bg-selected;
+        }
+      }
+    }
+
+    .onboarding-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 32px;
+
+      .input-card {
+        position: relative;
+        width: 100%;
+        height: 116px;
+        background-color: $surface;
+        border-radius: 16px;
+        padding: 0 20px;
+        border: 1px solid $box-border;
+        display: flex;
+        align-items: center;
+
+        .input-label {
+          position: absolute;
+          top: 16px;
+          left: 20px;
+          font-size: 14px;
+          color: $text-main;
+          font-weight: 500;
+        }
+
+        .input-controls {
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-top: 22px;
+
+          .control-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: $btn-circle;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            flex-shrink: 0;
+
+            img {
+              width: 14px;
+              height: 14px;
+              opacity: 0.8;
+            }
+
+            &.left img {
+              transform: rotate(0deg);
+            }
+
+            &.right img {
+              transform: rotate(180deg);
+            }
+
+            &:active {
+              background-color: $surface-pressed;
+            }
+          }
+
+          .value-display {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+
+            .number {
+              font-family: 'DM Serif Display', serif;
+              font-size: 36px;
+              font-weight: 400;
+              color: $sys-black;
+              margin-right: 4px;
+            }
+
+            .unit {
+              font-size: 14px;
+              color: $text-main;
+            }
+          }
+        }
+      }
+    }
+
+    .onboarding-selections {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-top: 32px;
+      margin-bottom: 32px;
+
+      .selection-card {
+        display: flex;
+        align-items: center;
+        padding: 28px 24px;
+
+        background-color: $surface;
+        border: 1px solid $box-border;
+        border-radius: 16px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &.active {
+          border-color: $primary-dark;
+          background-color: $bg-selected;
+          box-shadow: 0 0 0 1px $primary-dark;
+        }
+
+        .emoji-box {
+          width: 52px;
+          height: 52px;
+          border-radius: 16px;
+          background-color: $btn-circle;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-right: 16px;
+          flex-shrink: 0;
+
+          .emoji {
+            font-size: 26px;
+          }
+        }
+
+        .text-content {
+          display: flex;
+          flex-direction: column;
+
+          .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: $sys-gray-80;
+            margin-bottom: 4px;
+          }
+
+          .card-desc {
+            font-size: 14px;
+            color: $text-main;
+            line-height: 1.3;
+          }
+        }
+      }
+    }
+
+    .next-button {
+      margin-top: auto;
+      margin-bottom: 24px;
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 16px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: inherit;
+
+      background: linear-gradient(to right, $grad-green-start, $grad-green-end);
+      color: $sys-white;
+
+      &:disabled {
+        background: $color-btn-disabled-bg;
+        color: $color-btn-disabled-text;
+        cursor: not-allowed;
+        opacity: 1;
+      }
+
+      &:not(:disabled):active {
+        opacity: 0.9;
+      }
+    }
+  }
+}

@@ -1,0 +1,217 @@
+@use '../global/variables' as *;
+
+.onboarding-main-card {
+  width: 100%;
+  max-width: 402px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: $bg-main;
+  position: relative;
+  overflow: hidden;
+
+  * {
+    box-sizing: border-box;
+  }
+
+  .start-screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: $bg-main;
+    z-index: 10;
+    transition: transform 0.5s ease-in, opacity 0.5s ease-in;
+
+    &.animate {
+      transform: translateY(-100vh);
+      opacity: 0;
+    }
+
+    .logo {
+      width: 280px;
+      max-width: 80%;
+      height: auto;
+      margin-bottom: 16px;
+    }
+  }
+
+  .welcome-screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: $bg-main;
+    z-index: 5;
+    font-family: 'Inclusive Sans', sans-serif;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease-out;
+
+    &.fade-in {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .hero-section {
+      position: relative;
+      height: 44vh;
+      width: 100%;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 24px;
+
+      .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(58, 125, 68, 0.85) 0%, rgba(30, 70, 35, 0.95) 100%);
+        z-index: 1;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-bottom: 24px;
+        padding-top: 40px;
+
+        .hero-leaf {
+          position: absolute;
+          top: -5px;
+          left: -25px;
+          width: 82px;
+          height: 98px;
+          object-fit: contain;
+        }
+
+        .hero-title {
+          font-family: 'DM Serif Display', serif;
+          font-size: 42px;
+          color: $sys-white;
+          margin: 35px 0 6px 0;
+          font-weight: 400;
+        }
+
+        .hero-subtitle {
+          font-size: 15px;
+          color: rgba($sys-white, 0.85);
+          margin: 0;
+          font-weight: 400;
+        }
+      }
+    }
+
+    .content-card {
+      flex: 1;
+      background-color: $bg-main;
+      border-radius: 32px 32px 0 0;
+      margin-top: -32px;
+      position: relative;
+      z-index: 3;
+      padding: 32px 24px 24px 24px;
+      display: flex;
+      flex-direction: column;
+
+      .welcome-header {
+        margin-bottom: 24px;
+
+        .main-title {
+          font-size: 22px;
+          font-weight: 600;
+          color: $sys-gray-80;
+          line-height: 1.3;
+          margin: 0 0 10px 0;
+        }
+
+        .description {
+          font-size: 14px;
+          color: $text-main;
+          line-height: 1.4;
+          margin: 0;
+        }
+      }
+
+      .features-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        .feature-item {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+
+          .feature-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+
+            .feature-icon-box {
+              width: 38px;
+              height: 38px;
+              border-radius: 50%;
+              background-color: $bg-selected;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 18px;
+              flex-shrink: 0;
+            }
+
+            p {
+              margin: 0;
+              font-size: 15px;
+              color: $sys-gray-80;
+              font-weight: 600;
+            }
+          }
+
+          .check-icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+          }
+        }
+      }
+
+      .logo-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex: 1;
+        margin: 20px 0;
+
+        .mascot-logo {
+          width: 150px;
+          max-height: 100%;
+          object-fit: contain;
+        }
+      }
+
+      .start-button {
+        width: 100%;
+        background: linear-gradient(to right, $grad-green-start, $grad-green-end);
+        color: $sys-white;
+        border: none;
+        border-radius: 16px;
+        padding: 16px;
+        font-size: 18px;
+        font-weight: 600;
+        font-family: inherit;
+        cursor: pointer;
+        transition: opacity 0.2s;
+        margin-top: auto;
+
+        &:active {
+          opacity: 0.9;
+        }
+      }
+    }
+  }
+}

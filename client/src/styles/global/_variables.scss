@@ -1,0 +1,44 @@
+$sys-white:   #FFFFFF;
+$sys-black:   var(--app-text-strong);
+$sys-gray-40: #BFBFBF;
+$sys-gray-80: var(--app-text-strong);
+
+$surface:         var(--app-surface);
+$surface-muted:   var(--app-surface-muted);
+$surface-pressed: var(--app-surface-pressed);
+$text-strong:     var(--app-text-strong);
+
+$primary-main:     #2ECC71;
+$primary-dark:     #3A7D44;
+$grad-green-start: #4A9455;
+$grad-green-end:   #2D6235;
+
+$bg-main:     var(--app-bg);
+$bg-second:   var(--app-bg-second);
+$bg-stroke:   var(--app-stroke);
+$bg-selected: var(--app-selected);
+
+$text-main: var(--app-text);
+$text-main-alpha: var(--app-hint);
+
+$btn-circle: var(--app-surface-muted);
+$box-border: var(--app-border);
+
+$bar-green-fill:  #4EAF77;
+$bar-green-bg:    #A2CEB5;
+$bar-orange-fill: #E9A944;
+$bar-orange-bg:   #E8D0AC;
+$bar-red-fill:    #E66B6B;
+$bar-red-bg:      #EAAEAE;
+
+$circle-bg-color: var(--app-track);
+
+$color-btn-disabled-bg:   #A5C0AA;
+$color-btn-disabled-text: #E8F0E9;
+
+$color-lose-bg:         var(--app-lose-bg);
+$color-lose-border:     #3A7D44;
+$color-maintain-bg:     var(--app-maintain-bg);
+$color-maintain-border: #E9A944;
+$color-gain-bg:         var(--app-gain-bg);
+$color-gain-border:     #7D3A3B;

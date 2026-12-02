@@ -1,0 +1,23 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    background-color: var(--app-bg);
+    color: var(--app-text);
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+#root {
+    width: 100%;
+    min-height: 100%;
+}
+
+:root[data-theme='dark'] .theme-icon {
+    filter: invert(1);
+}

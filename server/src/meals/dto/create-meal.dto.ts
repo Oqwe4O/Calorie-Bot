@@ -1,15 +1,20 @@
-import { IsString, IsNumber, Min, IsNotEmpty, IsOptional, IsUUID } from 'class-validator';
+import {IsString, IsNumber, Min, IsNotEmpty, IsOptional, IsEnum, IsDateString, IsInt} from 'class-validator';
 
 export class CreateMealDto {
-    @IsUUID('4')
+    @IsDateString({}, { message: 'Дата має бути у форматі ISO (YYYY-MM-DD)' })
     @IsNotEmpty()
-    daily_log_id!: string;
+    date!: string;
+
+    @IsOptional()
+    @IsString()
+    @IsEnum(['breakfast', 'lunch', 'dinner', 'snack'])
+    meal_type?: string;
 
     @IsString()
     @IsNotEmpty()
     name!: string;
 
-    @IsNumber()
+    @IsInt()
     @Min(0)
     calories!: number;
 

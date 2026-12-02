@@ -1,4 +1,4 @@
 import {CreateMealDto} from "./create-meal.dto";
-import {PartialType} from "@nestjs/mapped-types/dist/partial-type.helper";
+import {OmitType, PartialType} from "@nestjs/mapped-types";
 
-export class UpdateMealDto extends PartialType(CreateMealDto) {}
+export class UpdateMealDto extends PartialType(OmitType(CreateMealDto, ['date'])) {}
